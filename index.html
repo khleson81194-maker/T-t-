@@ -1,0 +1,213 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trung Thu Lung Linh</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at bottom, #0a0a1a, #000);
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      color: white;
+    }
+
+    /* Trăng */
+    .moon {
+      position: absolute;
+      top: 50px;
+      right: 100px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #ddd 70%);
+      box-shadow: 0 0 80px #fff;
+    }
+
+    /* Thỏ ngọc */
+    .rabbit {
+      position: absolute;
+      bottom: 30px;
+      right: 140px;
+      width: 70px;
+      height: 90px;
+      background: #fff;
+      border-radius: 50% 50% 40% 40%;
+      box-shadow: 0 0 15px rgba(255,255,255,0.9);
+      animation: hop 4s ease-in-out infinite;
+    }
+    .rabbit::before {
+      content: "";
+      position: absolute;
+      width: 35px;
+      height: 50px;
+      background: #fff;
+      border-radius: 50%;
+      top: -30px;
+      left: 10px;
+    }
+    .rabbit::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #000;
+      border-radius: 50%;
+      top: 15px;
+      left: 25px;
+    }
+    @keyframes hop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Đèn lồng */
+    .lantern {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      background: radial-gradient(circle at center, #ff6, #f60);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 20px rgba(255, 200, 50, 0.9);
+      animation: float 10s linear infinite;
+    }
+    .lantern::after {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 20px;
+      background: #444;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(100vh) scale(1); opacity: 0; }
+      20%  { opacity: 1; }
+      100% { transform: translateY(-150px) scale(1.2); opacity: 0; }
+    }
+
+    /* Sao */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0.8; }
+      50% { opacity: 0.2; }
+    }
+
+    /* Hoa hồng */
+    .rose {
+      position: absolute;
+      font-size: 20px;
+      color: pink;
+      animation: fall 6s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Pháo hoa */
+    .firework {
+      position: absolute;
+      border-radius: 50%;
+      background: transparent;
+      animation: explode 1s ease-out forwards;
+    }
+    @keyframes explode {
+      0% { width: 0; height: 0; opacity: 1; }
+      100% { width: 120px; height: 120px; opacity: 0; box-shadow: 0 0 20px 5px yellow, 0 0 40px 15px red, 0 0 60px 30px blue; }
+    }
+
+    /* Chữ */
+    .message {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2em;
+      text-align: center;
+      color: #ffd700;
+      text-shadow: 0 0 10px #ff0, 0 0 20px #f80, 0 0 30px #f00;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff0, 0 0 20px #f80; }
+      to { text-shadow: 0 0 20px #fff, 0 0 40px #ff0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="moon"></div>
+  <div class="rabbit"></div>
+  <div class="message">🌕 Chúc Trung Thu Vui Vẻ ✨</div>
+
+  <script>
+    // Đèn lồng nhiều màu
+    const colors = [
+      "radial-gradient(circle at center, #ff6, #f60)",
+      "radial-gradient(circle at center, #6ff, #06f)",
+      "radial-gradient(circle at center, #f6f, #c0f)",
+      "radial-gradient(circle at center, #6f6, #0c0)",
+      "radial-gradient(circle at center, #fff, #aaa)"
+    ];
+
+    function createLantern() {
+      const lantern = document.createElement("div");
+      lantern.className = "lantern";
+      lantern.style.left = Math.random() * window.innerWidth + "px";
+      lantern.style.background = colors[Math.floor(Math.random()*colors.length)];
+      lantern.style.animationDuration = (8 + Math.random()*6) + "s";
+      document.body.appendChild(lantern);
+      setTimeout(() => lantern.remove(), 15000);
+    }
+
+    // Sao
+    function createStar() {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * window.innerWidth + "px";
+      star.style.top = Math.random() * window.innerHeight/2 + "px";
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 4000);
+    }
+
+    // Hoa hồng
+    function createRose() {
+      const rose = document.createElement("div");
+      rose.className = "rose";
+      rose.innerHTML = "🌹";
+      rose.style.left = Math.random() * window.innerWidth + "px";
+      rose.style.animationDuration = (4 + Math.random()*4) + "s";
+      document.body.appendChild(rose);
+      setTimeout(() => rose.remove(), 7000);
+    }
+
+    // Pháo hoa
+    function createFirework() {
+      const fw = document.createElement("div");
+      fw.className = "firework";
+      fw.style.left = Math.random() * window.innerWidth + "px";
+      fw.style.top = Math.random() * (window.innerHeight/2) + "px";
+      document.body.appendChild(fw);
+      setTimeout(() => fw.remove(), 1200);
+    }
+
+    setInterval(createLantern, 1200);
+    setInterval(createStar, 300);
+    setInterval(createRose, 1500);
+    setInterval(createFirework, 2000);
+  </script>
+</body>
+</html>
+```
